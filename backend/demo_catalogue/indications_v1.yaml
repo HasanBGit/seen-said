@@ -1,0 +1,6 @@
+# SYNTHETIC demo indications.
+version: "demo"
+status: frozen
+indications:
+  - {id: dyspnea, name: "Shortness of breath", relevant_findings: [pleural_effusion, emphysema, atelectasis]}
+  - {id: nodule_followup, name: "Nodule follow-up", relevant_findings: [lung_nodule]}

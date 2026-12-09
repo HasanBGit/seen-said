@@ -1,0 +1,203 @@
+openapi: 3.0.3
+info:
+  title: SeenSaid API
+  version: 0.0.1
+  description: Radiologist reading platform and analysis.
+paths:
+  /api/analysis/summary/:
+    get:
+      operationId: analysis_summary_retrieve
+      tags:
+      - analysis
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      description: Gives the browser a CSRF cookie before it logs in.
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/reader/next/:
+    get:
+      operationId: reader_next_retrieve
+      tags:
+      - reader
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextScan'
+          description: ''
+  /api/reader/reads/:
+    post:
+      operationId: reader_reads_create
+      tags:
+      - reader
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitRead'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          description: No response body
+components:
+  schemas:
+    Answer:
+      type: object
+      properties:
+        finding_id:
+          type: string
+          maxLength: 100
+        answer:
+          type: string
+          maxLength: 10
+        severity:
+          type: string
+          default: ''
+          maxLength: 10
+        confidence:
+          type: integer
+          nullable: true
+      required:
+      - answer
+      - finding_id
+    Finding:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      - name
+    Login:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          maxLength: 256
+      required:
+      - password
+      - username
+    Me:
+      type: object
+      properties:
+        username:
+          type: string
+        role:
+          type: string
+      required:
+      - role
+      - username
+    NextScan:
+      type: object
+      description: |-
+        What a radiologist is allowed to receive: an id, images and the list of findings to answer.
+
+        No report, indication, importance tag or other reader's answer is ever part of this payload.
+      properties:
+        scan_id:
+          type: string
+          format: uuid
+        images:
+          type: array
+          items:
+            type: string
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+      required:
+      - findings
+      - images
+      - scan_id
+    SubmitRead:
+      type: object
+      properties:
+        scan_id:
+          type: string
+          format: uuid
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Answer'
+        notes:
+          type: string
+          default: ''
+          maxLength: 5000
+      required:
+      - answers
+      - scan_id
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

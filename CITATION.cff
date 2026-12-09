@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "SeenSaid: a platform for radiologist image reads of CT scans"
+type: software
+authors:
+  - family-names: Barmandah
+    given-names: Hassan
+    affiliation: "Saudi Medical AI Lab (SMAIL)"
+license: MIT
+repository-code: "https://github.com/HasanBGit/seen-said"

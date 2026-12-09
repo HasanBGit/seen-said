@@ -1,0 +1,8 @@
+# Maps each indication (the reason a scan was ordered) to the findings that matter for it.
+# Used by the indication-aware accuracy in docs/metric.md. The definition of that metric is still open.
+# Frozen together with findings_v1.yaml, before any read starts.
+version: "1"
+status: draft
+indications: []
+# Example of an entry, to fill in with the supervisor:
+#  - {id: dyspnea, name: "Shortness of breath", relevant_findings: [pleural_effusion, lung_opacity]}

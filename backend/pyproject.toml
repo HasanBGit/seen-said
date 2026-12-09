@@ -1,0 +1,50 @@
+[project]
+name = "seen-said-backend"
+version = "0.0.1"
+description = "SeenSaid platform: radiologists record blind reads, admins see the analysis."
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1,<5.3",
+    "djangorestframework>=3.15",
+    "drf-spectacular>=0.27",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.8",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "django-stubs>=5.1",
+    "djangorestframework-stubs>=3.15",
+    "types-PyYAML",
+    "import-linter>=2.0",
+    "pillow>=10.1",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["DJ008"]  # internal record models are never printed
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["E501", "UP"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["."]
+testpaths = ["apps", "tests"]
+python_files = ["test_*.py"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["migrations/", "tests/", "/tests/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"

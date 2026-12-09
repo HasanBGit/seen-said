@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# Node
+node_modules/
+frontend/dist/
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+# App data: scans, report labels and radiologist reads never go in git
+backend/db.sqlite3
+backend/*.sqlite3
+backend/media/
+data/scans/
+data/reports/
+data/reads/
+data/external/
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+# Weekly updates carry screenshots of real scans, so they stay out of git
+updates/

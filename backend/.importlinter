@@ -1,0 +1,31 @@
+[importlinter]
+root_package = apps
+include_external_packages = False
+
+# Higher layers may import lower ones. Never the other way. Layers on one line are independent of each other.
+[importlinter:contract:layers]
+name = Modules follow the layer order
+type = layers
+layers =
+    analysis
+    reads | reference
+    assignments
+    studies | catalogue
+    accounts
+    common
+containers =
+    apps
+
+# Blindness. Nothing a radiologist reaches may import the report side.
+[importlinter:contract:blindness]
+name = The reader side never imports reference
+type = forbidden
+source_modules =
+    apps.reads
+    apps.studies
+    apps.assignments
+    apps.catalogue
+    apps.accounts
+    apps.common
+forbidden_modules =
+    apps.reference

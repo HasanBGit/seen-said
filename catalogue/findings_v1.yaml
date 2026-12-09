@@ -1,0 +1,30 @@
+# Findings the radiologists answer for every scan.
+#
+# status: draft | frozen
+#   draft  - can change. The platform refuses to start reads on a draft list.
+#   frozen - fixed before any read starts. Every read stores the version.
+# importance: important | non_important | unassigned
+#   Every finding must be tagged before the list can be frozen.
+#   The supervisor, or a radiologist he names, decides the tags.
+version: "1"
+status: draft
+source: "Starting point: the CT-RATE abnormality labels. Check against the dataset card before freezing."
+findings:
+  - {id: arterial_wall_calcification, name: "Arterial wall calcification", importance: unassigned, applies_to: [ct-rate]}
+  - {id: atelectasis, name: "Atelectasis", importance: unassigned, applies_to: [ct-rate]}
+  - {id: bronchiectasis, name: "Bronchiectasis", importance: unassigned, applies_to: [ct-rate]}
+  - {id: cardiomegaly, name: "Cardiomegaly", importance: unassigned, applies_to: [ct-rate]}
+  - {id: consolidation, name: "Consolidation", importance: unassigned, applies_to: [ct-rate]}
+  - {id: coronary_artery_wall_calcification, name: "Coronary artery wall calcification", importance: unassigned, applies_to: [ct-rate]}
+  - {id: emphysema, name: "Emphysema", importance: unassigned, applies_to: [ct-rate]}
+  - {id: hiatal_hernia, name: "Hiatal hernia", importance: unassigned, applies_to: [ct-rate]}
+  - {id: interlobular_septal_thickening, name: "Interlobular septal thickening", importance: unassigned, applies_to: [ct-rate]}
+  - {id: lung_nodule, name: "Lung nodule", importance: unassigned, applies_to: [ct-rate]}
+  - {id: lung_opacity, name: "Lung opacity", importance: unassigned, applies_to: [ct-rate]}
+  - {id: lymphadenopathy, name: "Lymphadenopathy", importance: unassigned, applies_to: [ct-rate]}
+  - {id: medical_material, name: "Medical material", importance: unassigned, applies_to: [ct-rate]}
+  - {id: mosaic_attenuation_pattern, name: "Mosaic attenuation pattern", importance: unassigned, applies_to: [ct-rate]}
+  - {id: pericardial_effusion, name: "Pericardial effusion", importance: unassigned, applies_to: [ct-rate]}
+  - {id: peribronchial_thickening, name: "Peribronchial thickening", importance: unassigned, applies_to: [ct-rate]}
+  - {id: pleural_effusion, name: "Pleural effusion", importance: unassigned, applies_to: [ct-rate]}
+  - {id: pulmonary_fibrotic_sequela, name: "Pulmonary fibrotic sequela", importance: unassigned, applies_to: [ct-rate]}

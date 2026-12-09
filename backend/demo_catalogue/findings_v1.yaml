@@ -1,0 +1,10 @@
+# SYNTHETIC demo list for development and tests. The importance tags here are made up and mean nothing.
+# The real list is catalogue/findings_v1.yaml in the repository root.
+version: "demo"
+status: frozen
+findings:
+  - {id: pleural_effusion, name: "Pleural effusion", importance: important, applies_to: [demo]}
+  - {id: lung_nodule, name: "Lung nodule", importance: important, applies_to: [demo]}
+  - {id: emphysema, name: "Emphysema", importance: non_important, applies_to: [demo]}
+  - {id: hiatal_hernia, name: "Hiatal hernia", importance: non_important, applies_to: [demo]}
+  - {id: atelectasis, name: "Atelectasis", importance: non_important, applies_to: [demo]}
