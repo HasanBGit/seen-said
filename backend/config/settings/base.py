@@ -76,6 +76,9 @@ USE_I18N = False
 USE_TZ = True
 STATIC_URL = "static/"
 MEDIA_URL = "media/"
+# Production serves the built React app from Django (see prod.py). In development Vite serves it.
+SERVE_FRONTEND = False
+FRONTEND_DIST = REPO_ROOT / "frontend" / "dist"
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT", BASE_DIR / "media"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -95,6 +98,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Radiologist reading platform and analysis.",
     "VERSION": "0.0.1",
     "SERVE_INCLUDE_SCHEMA": False,
+    "SCHEMA_PATH_PREFIX": "/api/",  # the scan image address under /media/ must not change the operation names
 }
 
 SESSION_COOKIE_HTTPONLY = True

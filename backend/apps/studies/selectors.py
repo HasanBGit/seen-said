@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from django.core.files.base import File
 from django.db.models import Count
 
-from .models import Scan
+from .models import Scan, ScanImage
 
 
 def scan_exists(scan_id: UUID) -> bool:
@@ -19,6 +20,12 @@ def image_urls_for_scan(scan_id: UUID) -> list[str]:
     if scan is None:
         return []
     return [image.image.url for image in scan.images.all()]
+
+
+def open_scan_image(scan_id: UUID, filename: str) -> File | None:  # type: ignore[type-arg]
+    """The stored file of one slice, opened for reading, or None when the scan has no such slice."""
+    image = ScanImage.objects.filter(scan_id=scan_id, image=f"scans/{scan_id}/{filename}").first()
+    return image.image.open("rb") if image else None
 
 
 @dataclass(frozen=True)

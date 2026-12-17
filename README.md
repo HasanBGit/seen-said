@@ -60,6 +60,10 @@ You need Python 3.12 with `uv`, and Node 22.
 
 The seeded accounts are `rad1`, `rad2` and `admin1`. Their password is in `backend/demo/management/commands/seed_demo.py`. Radiologists see the reading cards. The admin sees the analysis.
 
+## Hosting
+
+The repo is ready to run on Railway with synthetic data. Real study data is not hosted yet. See [docs/deploy.md](docs/deploy.md) and [ADR-003](docs/decisions/ADR-003-railway-hosting.md).
+
 ## Responsible use
 
 Scans and report labels come from public datasets with their own licences. They are not stored here. Radiologist reads are research data and stay in the app database, not in git. Do not put real patient data in issues or pull requests.
