@@ -16,7 +16,7 @@ One container built from the `Dockerfile`:
 
 ## Steps for the owner
 
-1. **Project.** In Railway, create a project from this GitHub repo. It finds the `Dockerfile` at the root. Create the project in the owner's own workspace.
+1. **Project.** In Railway, create a project with an empty app service. Railway finds the `Dockerfile` at the root. Anyone with access to the workspace can open the service's shell and database, so use a workspace only the study team can reach. The first deploy was uploaded with `railway up` from a clean clone of main, with no GitHub connection. To redeploy, upload again the same way, or connect the repo in Railway.
 2. **Database.** Add a Postgres database to the project.
 3. **Volume.** Add a volume to the app service and mount it at `/data`. It holds the scan images and nothing else.
 4. **Variables** on the app service (never in git):
@@ -29,7 +29,7 @@ One container built from the `Dockerfile`:
    | `MEDIA_ROOT` | `/data/media` |
 
    `DJANGO_SETTINGS_MODULE` is already `config.settings.prod` in the image. The app refuses to start if one of the four is missing, and refuses a `DATABASE_URL` that is not Postgres.
-5. **Service settings.** Pre-deploy command: `python manage.py migrate --noinput`. Health check path: `/healthz/`. The `railway.toml` file is deprecated by Railway, so these are set in the dashboard.
+5. **Service settings.** Pre-deploy command: `python manage.py migrate --noinput`. Health check path: `/healthz/`, timeout 120 seconds. Railway finds the `Dockerfile` at the root by itself. The `railway.toml` file is deprecated by Railway, so these are service settings, not a file in git. Set them in the dashboard under the service's Settings. `railway environment edit` did not apply them when tried (CLI 5.62), so the first deploy set them through Railway's API (`serviceInstanceUpdate`).
 6. **Domain.** In the app service, add the custom domain `seen-said.hsnb.site`. Railway shows a CNAME target (and sometimes a TXT record). Add them at the DNS host of `hsnb.site`. HTTPS is issued by Railway after the record resolves. Do not add the record for any other name.
 7. **First accounts.** Open a shell on the service and run, once per person (the password is asked at a prompt, never typed in the command):
 
