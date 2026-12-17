@@ -70,4 +70,4 @@ The reader is a stepper of cards. Each card holds one finding with three choices
 
 - A full scrollable CT volume viewer. The first version shows pre-rendered slices that scroll. A blind read needs the whole volume, so a volume viewer is a later decision and gets its own ADR.
 - The consensus rule and the indication-aware accuracy. They are open points in [metric.md](metric.md) and are not coded.
-- Hosting. Not decided.
+- Hosting real study data. The app is ready to run on Railway with synthetic data ([ADR-003](decisions/ADR-003-railway-hosting.md), [deploy.md](deploy.md)). Where real scans and reads may be stored is not decided.

@@ -1,0 +1,22 @@
+# Nothing from the study, and nothing that only belongs on a developer machine, goes into the image.
+.git
+.github
+.claude
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/node_modules
+frontend/dist
+backend/.venv
+backend/.*_cache
+backend/.import_linter_cache
+backend/*.sqlite3
+backend/media
+backend/staticfiles
+data
+updates
+assets
+branding
+docs
+tools
