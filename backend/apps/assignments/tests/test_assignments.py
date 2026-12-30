@@ -57,3 +57,17 @@ def test_the_server_picks_the_next_scan_in_order(radiologists: list, make_scan: 
 def test_a_reader_cannot_read_a_scan_that_was_not_given_to_them(radiologists: list, scan_id: UUID) -> None:
     assignments.assign_scan(scan_id, [radiologists[0].id, radiologists[1].id])
     assert not assignments.can_read(radiologists[2].id, scan_id)
+
+
+def test_the_open_count_is_the_readers_own_and_drops_when_a_scan_is_done(
+    radiologists: list, make_scan: Callable[[str], UUID]
+) -> None:
+    first, second = make_scan("S1"), make_scan("S2")
+    ids = [radiologists[0].id, radiologists[1].id]
+    assignments.assign_scan(first, ids)
+    assignments.assign_scan(second, ids)
+    assert assignments.open_count(ids[0]) == 2
+    assignments.mark_done(ids[0], first)
+    assert assignments.open_count(ids[0]) == 1
+    assert assignments.open_count(ids[1]) == 2
+    assert assignments.open_count(radiologists[2].id) == 0

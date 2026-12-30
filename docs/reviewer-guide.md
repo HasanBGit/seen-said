@@ -14,7 +14,7 @@ For every finding on the list, choose one answer:
 | Negative | You looked and it is not there |
 | Uncertain | You cannot tell from these images |
 
-For a positive finding, also give a severity (mild, moderate or marked) and how confident you are. A box at the end takes any other finding you see that is not on the list.
+For a positive finding, also give how confident you are. A box at the end takes any other finding you see that is not on the list.
 
 Every finding needs an answer before you can submit. There is no default, so a blank is never read as negative.
 
@@ -27,3 +27,5 @@ Every finding needs an answer before you can submit. There is no default, so a b
 ## Colours and shapes
 
 Each answer has a shape and a word, so you never need to rely on colour: a filled ring for positive, an empty ring for negative, a dashed ring for uncertain.
+
+The app records how long each scan and each finding is on screen. The study team sees these times.

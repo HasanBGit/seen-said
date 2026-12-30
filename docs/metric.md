@@ -9,6 +9,15 @@ Status: draft. Nothing here is a result. Items marked **open** need the supervis
 - **Indication**: the reason the scan was ordered. The radiologist does not see it.
 - **Important finding**: a finding tagged `important` in the frozen catalogue. The others are `non_important`.
 
+## Reading activity (implemented, shown to the study team)
+
+The app shows activity only. The comparisons below are computed in `analysis` but not served or shown.
+
+- **Time on a scan:** from the moment the scan is on screen until it is submitted, counted only while the browser tab is visible.
+- **Time on a finding:** while that finding's card is on screen, added up over visits. The first look at a scan counts toward the first finding.
+- **Typical time:** the median over the reads that have a time. Reads made before timing have none.
+- Idle time with the tab visible is not detected.
+
 ## Outcomes per scan, finding and reader (implemented)
 
 Comparing the report label with one reader's read gives five outcomes. Uncertain reads are kept apart so they do not count for either side.

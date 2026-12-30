@@ -12,6 +12,12 @@
     outline: 2px solid rgb(var(--c-signal));
     outline-offset: 2px;
   }
+  button,
+  label,
+  input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
   button:disabled {
     cursor: not-allowed;
   }
@@ -19,5 +25,13 @@
     * {
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* iOS zooms into a field with text under 16px. Outside the layers so it wins over text-base. */
+@media (pointer: coarse) {
+  input:not([type="range"]),
+  textarea {
+    font-size: 16px;
   }
 }

@@ -27,7 +27,6 @@ export function LoginForm({ onLoggedIn }: { onLoggedIn: (me: Me) => void }) {
       <form onSubmit={submit} className="w-full max-w-sm rounded-panel border bg-surface p-8">
         <img src="/favicon.png" alt="" width={32} height={32} className="mb-4" />
         <h1 className="text-2xl font-medium">Sign in</h1>
-        <p className="mt-1 text-sm text-secondary">Accounts are by invitation from the study team.</p>
         <label className="mt-6 block text-sm font-medium">
           Username
           <input className={field} value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />

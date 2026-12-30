@@ -124,9 +124,8 @@ export interface components {
         Answer: {
             finding_id: string;
             answer: string;
-            /** @default  */
-            severity: string;
             confidence?: number | null;
+            time_ms?: number | null;
         };
         Finding: {
             id: string;
@@ -157,6 +156,7 @@ export interface components {
             answers: components["schemas"]["Answer"][];
             /** @default  */
             notes: string;
+            duration_ms?: number | null;
         };
     };
     responses: never;

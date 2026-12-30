@@ -24,16 +24,17 @@ class NextScanView(APIView):
 
     @extend_schema(responses={200: NextScanSerializer(allow_null=True)})
     def get(self, request: Request) -> Response:
-        scan_id = assignments.next_scan_for(current_user_id(request))
+        reader_id = current_user_id(request)
+        scan_id = assignments.next_scan_for(reader_id)
         if scan_id is None:
-            return Response({"scan": None})
+            return Response({"scan": None, "remaining": 0})
         dataset = studies.dataset_slug_for_scan(scan_id) or ""
         payload = {
             "scan_id": scan_id,
             "images": studies.image_urls_for_scan(scan_id),
             "findings": [{"id": f.id, "name": f.name} for f in catalogue.findings_for_dataset(dataset)],
         }
-        return Response({"scan": NextScanSerializer(payload).data})
+        return Response({"scan": NextScanSerializer(payload).data, "remaining": assignments.open_count(reader_id)})
 
 
 class SubmitReadView(APIView):
@@ -45,7 +46,8 @@ class SubmitReadView(APIView):
         data.is_valid(raise_exception=True)
         answers = [AnswerInput(**a) for a in data.validated_data["answers"]]
         scan_id, notes = data.validated_data["scan_id"], data.validated_data["notes"]
-        result = submit_read(current_user_id(request), scan_id, answers, notes)
+        duration_ms = data.validated_data["duration_ms"]
+        result = submit_read(current_user_id(request), scan_id, answers, notes, duration_ms)
         if isinstance(result, Err):
             return error_response(result)
         return Response({"read_id": result.value}, status=201)

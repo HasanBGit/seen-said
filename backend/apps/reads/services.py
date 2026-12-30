@@ -17,8 +17,8 @@ CONFIDENCE_RANGE = range(1, 6)
 class AnswerInput:
     finding_id: str
     answer: str
-    severity: str = ""
     confidence: int | None = None
+    time_ms: int | None = None
 
 
 def _check_answers(answers: list[AnswerInput], expected: set[str]) -> Err | None:
@@ -35,16 +35,16 @@ def _check_answers(answers: list[AnswerInput], expected: set[str]) -> Err | None
         if a.answer not in ReadAnswer.Answer.values:
             return Err("bad_answer", f"{a.finding_id}: answer must be positive, negative or uncertain.")
         if a.answer == ReadAnswer.Answer.POSITIVE:
-            if a.severity not in ReadAnswer.Severity.values:
-                return Err("severity_required", f"{a.finding_id}: a positive finding needs a severity.")
             if a.confidence not in CONFIDENCE_RANGE:
                 return Err("confidence_required", f"{a.finding_id}: a positive finding needs a confidence from 1 to 5.")
-        elif a.severity or a.confidence is not None:
-            return Err("unexpected_detail", f"{a.finding_id}: severity and confidence are only for positive findings.")
+        elif a.confidence is not None:
+            return Err("unexpected_detail", f"{a.finding_id}: a confidence is only for positive findings.")
     return None
 
 
-def submit_read(reader_id: int, scan_id: UUID, answers: list[AnswerInput], notes: str = "") -> Result[int]:
+def submit_read(
+    reader_id: int, scan_id: UUID, answers: list[AnswerInput], notes: str = "", duration_ms: int | None = None
+) -> Result[int]:
     """Store a radiologist's blind read. Refuses anything that is not complete and valid."""
     current = catalogue.get_catalogue()
     if not current.frozen:
@@ -59,11 +59,17 @@ def submit_read(reader_id: int, scan_id: UUID, answers: list[AnswerInput], notes
     if problem:
         return problem
     with transaction.atomic():
-        read = Read.objects.create(scan_id=scan_id, reader_id=reader_id, catalogue_version=current.version, notes=notes)
+        read = Read.objects.create(
+            scan_id=scan_id,
+            reader_id=reader_id,
+            catalogue_version=current.version,
+            notes=notes,
+            duration_ms=duration_ms,
+        )
         ReadAnswer.objects.bulk_create(
             [
                 ReadAnswer(
-                    read=read, finding_id=a.finding_id, answer=a.answer, severity=a.severity, confidence=a.confidence
+                    read=read, finding_id=a.finding_id, answer=a.answer, confidence=a.confidence, time_ms=a.time_ms
                 )
                 for a in answers
             ]

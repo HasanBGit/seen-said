@@ -115,12 +115,13 @@ components:
         answer:
           type: string
           maxLength: 10
-        severity:
-          type: string
-          default: ''
-          maxLength: 10
         confidence:
           type: integer
+          nullable: true
+        time_ms:
+          type: integer
+          maximum: 86400000
+          minimum: 0
           nullable: true
       required:
       - answer
@@ -193,6 +194,11 @@ components:
           type: string
           default: ''
           maxLength: 5000
+        duration_ms:
+          type: integer
+          maximum: 86400000
+          minimum: 0
+          nullable: true
       required:
       - answers
       - scan_id

@@ -13,4 +13,4 @@ class SummaryView(APIView):
 
     @extend_schema(responses={200: dict})
     def get(self, request: Request) -> Response:
-        return Response(selectors.summary())
+        return Response(selectors.activity())

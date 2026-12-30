@@ -6,6 +6,7 @@ const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     colors: {
       transparent: "transparent",
@@ -50,6 +51,8 @@ export default {
     },
     extend: {
       borderColor: { DEFAULT: "rgb(var(--c-ink) / 0.08)" },
+      animation: { enter: "enter 150ms ease-out" },
+      keyframes: { enter: { from: { opacity: "0.3" }, to: { opacity: "1" } } },
     },
   },
   plugins: [],
