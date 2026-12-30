@@ -62,5 +62,7 @@ def test_duplicate_finding_ids_are_refused(tmp_path: Path) -> None:
 def test_the_real_catalogue_is_valid_and_still_a_draft() -> None:
     """Reads must stay blocked until the supervisor has tagged and frozen the real list."""
     catalogue = load(settings.REPO_ROOT / "catalogue")
-    assert len(catalogue.findings) == 18
+    slugs = ("ct-rate", "bimcv-r", "lidc-idri")
+    per_dataset = {slug: sum(slug in f.applies_to for f in catalogue.findings) for slug in slugs}
+    assert per_dataset == {"ct-rate": 18, "bimcv-r": 13, "lidc-idri": 3}
     assert not catalogue.frozen
