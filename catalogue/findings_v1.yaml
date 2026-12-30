@@ -8,23 +8,27 @@
 #   The supervisor, or a radiologist he names, decides the tags.
 version: "1"
 status: draft
-source: "Starting point: the CT-RATE abnormality labels. Check against the dataset card before freezing."
+source: "The labels each dataset was published with. See data/DATASET_CARD.md. Check it before freezing."
 findings:
   - {id: arterial_wall_calcification, name: "Arterial wall calcification", importance: unassigned, applies_to: [ct-rate]}
-  - {id: atelectasis, name: "Atelectasis", importance: unassigned, applies_to: [ct-rate]}
-  - {id: bronchiectasis, name: "Bronchiectasis", importance: unassigned, applies_to: [ct-rate]}
-  - {id: cardiomegaly, name: "Cardiomegaly", importance: unassigned, applies_to: [ct-rate]}
-  - {id: consolidation, name: "Consolidation", importance: unassigned, applies_to: [ct-rate]}
+  - {id: atelectasis, name: "Atelectasis", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: bronchiectasis, name: "Bronchiectasis", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: cardiomegaly, name: "Cardiomegaly", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: consolidation, name: "Consolidation", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
   - {id: coronary_artery_wall_calcification, name: "Coronary artery wall calcification", importance: unassigned, applies_to: [ct-rate]}
-  - {id: emphysema, name: "Emphysema", importance: unassigned, applies_to: [ct-rate]}
-  - {id: hiatal_hernia, name: "Hiatal hernia", importance: unassigned, applies_to: [ct-rate]}
+  - {id: emphysema, name: "Emphysema", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: hiatal_hernia, name: "Hiatal hernia", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
   - {id: interlobular_septal_thickening, name: "Interlobular septal thickening", importance: unassigned, applies_to: [ct-rate]}
-  - {id: lung_nodule, name: "Lung nodule", importance: unassigned, applies_to: [ct-rate]}
-  - {id: lung_opacity, name: "Lung opacity", importance: unassigned, applies_to: [ct-rate]}
-  - {id: lymphadenopathy, name: "Lymphadenopathy", importance: unassigned, applies_to: [ct-rate]}
-  - {id: medical_material, name: "Medical material", importance: unassigned, applies_to: [ct-rate]}
+  - {id: lung_nodule, name: "Lung nodule", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: lung_opacity, name: "Lung opacity", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: lymphadenopathy, name: "Lymphadenopathy", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: medical_material, name: "Medical material", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
   - {id: mosaic_attenuation_pattern, name: "Mosaic attenuation pattern", importance: unassigned, applies_to: [ct-rate]}
-  - {id: pericardial_effusion, name: "Pericardial effusion", importance: unassigned, applies_to: [ct-rate]}
+  - {id: pericardial_effusion, name: "Pericardial effusion", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
   - {id: peribronchial_thickening, name: "Peribronchial thickening", importance: unassigned, applies_to: [ct-rate]}
-  - {id: pleural_effusion, name: "Pleural effusion", importance: unassigned, applies_to: [ct-rate]}
-  - {id: pulmonary_fibrotic_sequela, name: "Pulmonary fibrotic sequela", importance: unassigned, applies_to: [ct-rate]}
+  - {id: pleural_effusion, name: "Pleural effusion", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  - {id: pulmonary_fibrotic_sequela, name: "Pulmonary fibrotic sequela", importance: unassigned, applies_to: [ct-rate, bimcv-r]}
+  # The three marks the LIDC-IDRI radiologists used. Practice scans only.
+  - {id: nodule_3mm_or_larger, name: "Lung nodule, 3 mm or larger", importance: unassigned, applies_to: [lidc-idri]}
+  - {id: nodule_under_3mm, name: "Lung nodule, smaller than 3 mm", importance: unassigned, applies_to: [lidc-idri]}
+  - {id: non_nodule_3mm_or_larger, name: "Other lung lesion that is not a nodule, 3 mm or larger", importance: unassigned, applies_to: [lidc-idri]}

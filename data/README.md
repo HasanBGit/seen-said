@@ -15,8 +15,12 @@ Each dataset has its own licence. Check the terms before a scan is shown to anyo
 
 | Dataset | Status | Note |
 |---|---|---|
-| CT-RATE (validation split) | first dataset | Gated. Terms to be checked before hosting images |
-| Second dataset | not chosen | Needs the supervisor's choice. ReXGroundingCT is built from CT-RATE scans, so it is not independent of CT-RATE |
+| CT-RATE (validation split) | in use | Gated. Terms to be checked before hosting images |
+| CT-RATE-Refined | in use | Corrected labels for the CT-RATE scans |
+| BIMCV-R | access granted | Second hospital source. Reports in Spanish and English |
+| LIDC-IDRI | ready to download | Reader practice only |
+
+Numbers, questions and sources are in [DATASET_CARD.md](DATASET_CARD.md).
 
 ## Development data
 
