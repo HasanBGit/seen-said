@@ -1,11 +1,14 @@
 import { useEffect } from "react";
 import { Button } from "../../components/Button";
-import { SUBMIT_KEYS, isTypingTarget } from "../../lib/keyboard";
+import { isTypingTarget } from "../../lib/keyboard";
+import { ScanLine } from "./ScanLine";
 import { StepNav } from "./StepNav";
 import { Ring } from "../../components/Ring";
 import { allAnswered, isAnswered, type Answers, type Finding } from "./answers";
 
 interface Props {
+  scanId: string;
+  scansLeft: number;
   findings: Finding[];
   answers: Answers;
   notes: string;
@@ -21,10 +24,10 @@ function summary(answers: Answers, id: string): string {
   const a = answers[id];
   if (!a) return "Not answered";
   if (a.choice !== "positive") return a.choice === "negative" ? "Negative" : "Uncertain";
-  return `Positive, ${a.severity ?? "no severity"}, confidence ${a.confidence ?? "none"}`;
+  return `Positive, confidence ${a.confidence ?? "none"}`;
 }
 
-export function ReviewCard({ findings, answers, notes, onNotes, onJump, onBack, onSubmit, submitting, error }: Props) {
+export function ReviewCard({ scanId, scansLeft, findings, answers, notes, onNotes, onJump, onBack, onSubmit, submitting, error }: Props) {
   const ready = allAnswered(findings, answers);
 
   useEffect(() => {
@@ -42,9 +45,9 @@ export function ReviewCard({ findings, answers, notes, onNotes, onJump, onBack, 
     return () => window.removeEventListener("keydown", onKey);
   }, [onBack, onSubmit, ready, submitting]);
   return (
-    <section aria-labelledby="review-title">
-      <p className="text-sm text-muted">Last step</p>
-      <h2 id="review-title" className="mt-1 text-xl font-medium">
+    <section aria-labelledby="review-title" className="motion-safe:animate-enter">
+      <ScanLine step="Review" scanId={scanId} scansLeft={scansLeft} />
+      <h2 id="review-title" className="sr-only">
         Review and submit
       </h2>
 
@@ -64,7 +67,7 @@ export function ReviewCard({ findings, answers, notes, onNotes, onJump, onBack, 
       </ul>
 
       <label className="mt-5 block">
-        <span className="text-sm font-medium">Anything else you see that is not on the list</span>
+        <span className="text-sm font-medium">Other findings (optional)</span>
         <textarea
           value={notes}
           onChange={(e) => onNotes(e.target.value)}
@@ -74,7 +77,7 @@ export function ReviewCard({ findings, answers, notes, onNotes, onJump, onBack, 
         />
       </label>
 
-      {!ready && <p className="mt-3 text-sm text-danger">Some findings still need an answer. Select one to go back to it.</p>}
+      {!ready && <p className="mt-3 text-sm text-danger">Some findings have no answer.</p>}
       {error && (
         <p role="alert" className="mt-3 text-sm text-danger">
           {error}
@@ -82,14 +85,13 @@ export function ReviewCard({ findings, answers, notes, onNotes, onJump, onBack, 
       )}
 
       <StepNav>
-        <Button variant="quiet" onClick={onBack}>
+        <Button onClick={onBack}>
           Back
         </Button>
-        <Button variant="primary" onClick={onSubmit} disabled={!ready || submitting}>
+        <Button variant="primary" onClick={onSubmit} disabled={!ready || submitting} className="flex-1">
           {submitting ? "Saving" : "Submit read"}
         </Button>
       </StepNav>
-      <p className="mt-2 hidden text-xs text-muted md:block">Shortcut: {SUBMIT_KEYS}</p>
     </section>
   );
 }

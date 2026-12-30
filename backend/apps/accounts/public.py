@@ -2,7 +2,7 @@
 
 from .models import User
 from .permissions import IsRadiologist, IsStudyAdmin
-from .selectors import is_radiologist, radiologist_ids
+from .selectors import is_radiologist, radiologist_ids, usernames
 from .services import create_user
 
 ROLE_ADMIN = User.Role.ADMIN.value
@@ -16,4 +16,5 @@ __all__ = [
     "create_user",
     "is_radiologist",
     "radiologist_ids",
+    "usernames",
 ]

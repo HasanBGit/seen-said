@@ -20,9 +20,9 @@ Rule 1 is the one that must not break. It is built into the code layout, not lef
 | `catalogue` | Loads and checks the findings list from `catalogue/*.yaml` | reader side, analysis |
 | `studies` | Datasets, scans, scan images | reader side, analysis |
 | `assignments` | Which two radiologists read which scan, and which scan is next for a reader | reads, analysis |
-| `reads` | A radiologist's read: one answer per finding, severity, confidence, notes. Append only | the radiologist API, analysis |
+| `reads` | A radiologist's read: one answer per finding, confidence, notes. Append only | the radiologist API, analysis |
 | `reference` | Report labels per scan and finding, and the indication | `analysis` only |
-| `analysis` | Outcomes by importance, reader agreement, exports | admin only |
+| `analysis` | Reading activity for the study team, and the study's comparisons (not served) | admin only |
 
 Each module has `models.py`, `services.py` (writes), `selectors.py` (reads), `api/`, `public.py` and `tests/`. Other modules import only `public.py`. There are no foreign keys between modules: a module stores another module's id and reads through its `public.py`.
 
@@ -56,7 +56,7 @@ frontend/src/
 
 Imports go one way: `app` to `features` to `components` and `lib`. ESLint rejects the default Tailwind palette, hex colours, gradients and arbitrary values. Colours come from `branding/tokens.json` only, through `tools/branding/build_tokens.py`.
 
-The reader is a stepper of cards. Each card holds one finding with three choices (positive, negative, uncertain). A positive also asks for severity and confidence. The last card lists every answer and has a notes box. Submit stays off until every finding is answered, so "not answered" can never pass as "negative".
+The reader is a stepper of cards. Each card holds one finding with three choices (positive, negative, uncertain). A positive also asks for a confidence. The last card lists every answer and has a notes box. Submit stays off until every finding is answered, so "not answered" can never pass as "negative".
 
 ## API types
 

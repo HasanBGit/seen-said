@@ -2,6 +2,13 @@ from typing import Any
 
 from rest_framework import serializers
 
+# A day in milliseconds. Anything longer is not a real reading time.
+LONGEST_MS = 24 * 60 * 60 * 1000
+
+
+def milliseconds() -> serializers.IntegerField:
+    return serializers.IntegerField(required=False, allow_null=True, default=None, min_value=0, max_value=LONGEST_MS)
+
 
 class FindingSerializer(serializers.Serializer[dict[str, Any]]):
     id = serializers.CharField()
@@ -22,11 +29,12 @@ class NextScanSerializer(serializers.Serializer[dict[str, Any]]):
 class AnswerSerializer(serializers.Serializer[dict[str, Any]]):
     finding_id = serializers.CharField(max_length=100)
     answer = serializers.CharField(max_length=10)
-    severity = serializers.CharField(max_length=10, required=False, allow_blank=True, default="")
     confidence = serializers.IntegerField(required=False, allow_null=True, default=None)
+    time_ms = milliseconds()
 
 
 class SubmitReadSerializer(serializers.Serializer[dict[str, Any]]):
     scan_id = serializers.UUIDField()
     answers = AnswerSerializer(many=True)
     notes = serializers.CharField(required=False, allow_blank=True, default="", max_length=5000)
+    duration_ms = milliseconds()

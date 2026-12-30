@@ -1,5 +1,5 @@
 """What other modules may use from analysis."""
 
-from .selectors import summary
+from .selectors import activity, results
 
-__all__ = ["summary"]
+__all__ = ["activity", "results"]

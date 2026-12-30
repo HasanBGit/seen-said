@@ -10,24 +10,24 @@ Built at the Saudi Medical AI Lab (SMAIL). Author: Hassan Barmandah. Supervisor:
 
 ## What it does
 
-- **Radiologists** sign in and get one scan at a time. They scroll through the slices and answer each finding on a fixed list: positive, negative or uncertain. For a positive they also give a severity and a confidence. They never see the report, the indication or the other radiologist's answers.
+- **Radiologists** sign in and get one scan at a time. They scroll through the slices and answer each finding on a fixed list: positive, negative or uncertain. For a positive they also give a confidence. They never see the report, the indication or the other radiologist's answers.
 - **Two radiologists read every scan**, independently.
-- **The study team** sees how the reads compare with the report labels, how often the two radiologists agree, and how the results split between important and non-important findings.
+- **The study team** sees how much has been read and how long it took: per radiologist, per scan and per finding. The comparisons with the report labels are computed by the analysis module and are not shown in the app.
 
 ## The reading screen
 
-The scan is on the left. On the right, each finding is one card. Pick an answer, press next, and the review card at the end lists everything before you submit.
+The scan is on the left. On the right, each finding is one card. Negative and uncertain move to the next finding by themselves, and a positive does so once it has a confidence. The window buttons (lung, soft tissue, both) and the zoom buttons sit above the findings, or under the scan on a phone. Zoom goes to 10 times: pinch, double click, Ctrl or Command with the wheel, or the buttons. When zoomed, drag to move around. The review card at the end lists everything before you submit. A line above the finding shows how many scans are left.
 
 It works on phones, tablets and computers, on Windows and on a Mac. On a keyboard:
 
 | Key | Does |
 |---|---|
 | `P` `N` `U` | Positive, negative, uncertain |
-| `Q` `W` `E` | Mild, moderate, marked (after a positive) |
 | `1` to `5` | Confidence (after a positive) |
 | `Enter` or `→` | Next finding |
 | `←` | Back |
 | `↑` `↓`, `PgUp` `PgDn` | Scroll slices |
+| `+` `-` `0` | Zoom in, zoom out, fit |
 | `Ctrl Enter` (`⌘ Enter` on a Mac) | Submit the read |
 
 ## Built with
@@ -58,7 +58,7 @@ You need Python 3.12 with `uv`, and Node 22.
 | `make dev` | Starts Django on port 8000 and the frontend on port 5173 |
 | `make check` | Runs every check that CI runs |
 
-The seeded accounts are `rad1`, `rad2` and `admin1`. Their password is in `backend/demo/management/commands/seed_demo.py`. Radiologists see the reading cards. The admin sees the analysis.
+The seeded accounts are `rad1`, `rad2` and `admin1`. Their password is in `backend/demo/management/commands/seed_demo.py`. Radiologists see the reading cards. The admin sees the activity page.
 
 ## Hosting
 

@@ -1,12 +1,14 @@
 from uuid import UUID
 
 import pytest
+from rest_framework.test import APIClient
 
 from apps.assignments import public as assignments
 from apps.catalogue import public as catalogue
 from apps.common.result import Err, Ok
 from apps.reads.models import Read
 from apps.reads.public import AnswerInput, submit_read
+from conftest import PASSWORD
 
 FINDINGS = ["pleural_effusion", "lung_nodule", "emphysema", "hiatal_hernia", "atelectasis"]
 
@@ -50,15 +52,13 @@ def test_a_finding_answered_twice_is_refused(radiologists: list, assigned: UUID)
     assert code(submit_read(radiologists[0].id, assigned, doubled)) == "duplicate_finding"
 
 
-def test_a_positive_finding_needs_severity_and_confidence(radiologists: list, assigned: UUID) -> None:
-    no_severity = full_answers(emphysema=AnswerInput("emphysema", "positive", "", 3))
-    assert code(submit_read(radiologists[0].id, assigned, no_severity)) == "severity_required"
-    no_confidence = full_answers(emphysema=AnswerInput("emphysema", "positive", "mild", None))
+def test_a_positive_finding_needs_a_confidence(radiologists: list, assigned: UUID) -> None:
+    no_confidence = full_answers(emphysema=AnswerInput("emphysema", "positive"))
     assert code(submit_read(radiologists[0].id, assigned, no_confidence)) == "confidence_required"
 
 
-def test_severity_on_a_negative_finding_is_refused(radiologists: list, assigned: UUID) -> None:
-    odd = full_answers(emphysema=AnswerInput("emphysema", "negative", "mild", None))
+def test_a_confidence_on_a_negative_finding_is_refused(radiologists: list, assigned: UUID) -> None:
+    odd = full_answers(emphysema=AnswerInput("emphysema", "negative", 3))
     assert code(submit_read(radiologists[0].id, assigned, odd)) == "unexpected_detail"
 
 
@@ -81,3 +81,14 @@ def test_reading_is_blocked_while_the_findings_list_is_a_draft(radiologists: lis
     settings.CATALOGUE_DIR = settings.REPO_ROOT / "catalogue"
     catalogue.clear_cache()
     assert code(submit_read(radiologists[0].id, assigned, full_answers())) == "catalogue_not_frozen"
+
+
+def test_reading_times_sent_by_the_browser_are_stored(radiologists: list, assigned: UUID) -> None:
+    client = APIClient()
+    assert client.login(username="rad1", password=PASSWORD)
+    answers = [{"finding_id": f, "answer": "negative", "time_ms": 1500} for f in FINDINGS]
+    body = {"scan_id": str(assigned), "answers": answers, "duration_ms": 9000}
+    assert client.post("/api/reader/reads/", body, format="json").status_code == 201
+    read = Read.objects.get()
+    assert read.duration_ms == 9000
+    assert {a.time_ms for a in read.answers.all()} == {1500}

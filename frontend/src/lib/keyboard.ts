@@ -9,6 +9,3 @@ export function isTypingTarget(target: EventTarget | null): boolean {
 export function isModifierHeld(event: KeyboardEvent): boolean {
   return event.ctrlKey || event.metaKey || event.altKey;
 }
-
-// The submit shortcut is Ctrl+Enter on Windows and Linux and Command+Enter on a Mac. The label follows the platform.
-export const SUBMIT_KEYS = /Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘ Enter" : "Ctrl Enter";

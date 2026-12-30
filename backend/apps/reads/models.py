@@ -9,6 +9,8 @@ class Read(models.Model):
     catalogue_version = models.CharField(max_length=50)
     notes = models.TextField(blank=True)
     submitted_at = models.DateTimeField(auto_now_add=True)
+    # Milliseconds the scan was on screen with the tab visible. Empty when the client sent no time.
+    duration_ms = models.PositiveIntegerField(null=True, blank=True)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["scan_id", "reader_id"], name="one_read_per_reader_and_scan")]
@@ -20,16 +22,12 @@ class ReadAnswer(models.Model):
         NEGATIVE = "negative", "Negative"
         UNCERTAIN = "uncertain", "Uncertain"
 
-    class Severity(models.TextChoices):
-        MILD = "mild", "Mild"
-        MODERATE = "moderate", "Moderate"
-        MARKED = "marked", "Marked"
-
     read = models.ForeignKey(Read, on_delete=models.CASCADE, related_name="answers")
     finding_id = models.CharField(max_length=100)
     answer = models.CharField(max_length=10, choices=Answer.choices)
-    severity = models.CharField(max_length=10, choices=Severity.choices, blank=True)
     confidence = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Milliseconds this finding's card was on screen, summed over visits.
+    time_ms = models.PositiveIntegerField(null=True, blank=True)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["read", "finding_id"], name="one_answer_per_finding")]
