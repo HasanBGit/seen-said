@@ -12,6 +12,7 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("api/auth/", include("apps.accounts.api.urls")),
     path("api/reader/", include("apps.reads.api.urls")),
+    path("api/assignments/", include("apps.assignments.api.urls")),
     path("api/analysis/", include("apps.analysis.api.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     # Scans are never a static route. Only a signed-in user who may read the scan gets a slice.

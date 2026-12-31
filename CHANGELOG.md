@@ -4,6 +4,7 @@ Versions follow semver at 0.y.z. Dates are in ISO format.
 
 ## Unreleased
 
+- An admin can assign scans to two radiologists from the site, one by one or a whole dataset at once.
 - Reading takes fewer clicks, works on a phone, and the scan zooms. The study team's page shows activity and reading times only. Severity is no longer asked, and its column is dropped.
 - Repository skeleton, design tokens and logo.
 - Questions for BIMCV-R and practice questions for LIDC-IDRI, taken from the labels each dataset was published with. CT-RATE report labels now come from CT-RATE-Refined. The dataset card has the numbers per dataset, and no longer lists source scan ids.

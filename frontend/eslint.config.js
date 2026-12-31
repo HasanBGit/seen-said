@@ -38,7 +38,7 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: ["../auth", "../auth/*", "../reader", "../reader/*", "../analysis", "../analysis/*"],
+              group: ["../auth", "../auth/*", "../reader", "../reader/*", "../analysis", "../analysis/*", "../assignments", "../assignments/*"],
               message: "Features never import each other.",
             },
             { group: ["../../app/*"], message: "Features do not import from app." },

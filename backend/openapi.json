@@ -19,6 +19,41 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/assignments/:
+    get:
+      operationId: assignments_retrieve
+      tags:
+      - assignments
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignments'
+          description: ''
+    post:
+      operationId: assignments_create
+      description: Give the scans to two radiologists. Answers with the new state,
+        so the screen needs no second call.
+      tags:
+      - assignments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignScans'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignments'
+          description: ''
   /api/auth/csrf/:
     get:
       operationId: auth_csrf_retrieve
@@ -126,6 +161,38 @@ components:
       required:
       - answer
       - finding_id
+    AssignScans:
+      type: object
+      properties:
+        scan_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 500
+        reader_ids:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+          maxItems: 10
+      required:
+      - reader_ids
+      - scan_ids
+    Assignments:
+      type: object
+      properties:
+        radiologists:
+          type: array
+          items:
+            $ref: '#/components/schemas/Radiologist'
+        scans:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScanAssignment'
+      required:
+      - radiologists
+      - scans
     Finding:
       type: object
       properties:
@@ -180,6 +247,50 @@ components:
       - findings
       - images
       - scan_id
+    Radiologist:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        assigned:
+          type: integer
+      required:
+      - assigned
+      - id
+      - name
+    ScanAssignment:
+      type: object
+      description: 'The scan''s own name in its dataset is left out: it leads to the
+        report.'
+      properties:
+        scan_id:
+          type: string
+          format: uuid
+        dataset:
+          type: string
+        slices:
+          type: integer
+        readers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScanReader'
+      required:
+      - dataset
+      - readers
+      - scan_id
+      - slices
+    ScanReader:
+      type: object
+      properties:
+        name:
+          type: string
+        done:
+          type: boolean
+      required:
+      - done
+      - name
     SubmitRead:
       type: object
       properties:

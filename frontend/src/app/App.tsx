@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "../components/Button";
 import { StateMessage } from "../components/StateMessage";
 import { api, type Me } from "../lib/api";
-import { AnalysisScreen } from "../features/analysis/AnalysisScreen";
 import { LoginForm } from "../features/auth/LoginForm";
 import { ReaderScreen } from "../features/reader/ReaderScreen";
+import { AdminArea } from "./AdminArea";
 
 type Session = { state: "loading" } | { state: "out" } | { state: "in"; me: Me } | { state: "error" };
 
@@ -42,7 +42,7 @@ export function App() {
           </Button>
         </span>
       </header>
-      <main className="min-h-0 flex-1 overflow-y-auto">{me.role === "admin" ? <AnalysisScreen /> : <ReaderScreen />}</main>
+      <main className="min-h-0 flex-1 overflow-y-auto">{me.role === "admin" ? <AdminArea /> : <ReaderScreen />}</main>
     </div>
   );
 }

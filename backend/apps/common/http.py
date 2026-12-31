@@ -10,6 +10,7 @@ _STATUS = {
     "not_found": 404,
     "not_assigned": 403,
     "already_submitted": 409,
+    "already_assigned": 409,
 }
 
 

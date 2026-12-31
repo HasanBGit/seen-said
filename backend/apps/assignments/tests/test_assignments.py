@@ -71,3 +71,26 @@ def test_the_open_count_is_the_readers_own_and_drops_when_a_scan_is_done(
     assert assignments.open_count(ids[0]) == 1
     assert assignments.open_count(ids[1]) == 2
     assert assignments.open_count(radiologists[2].id) == 0
+
+
+def test_many_scans_are_assigned_in_the_order_given(radiologists: list, make_scan: Callable[[str], UUID]) -> None:
+    first, second, third = make_scan("S1"), make_scan("S2"), make_scan("S3")
+    ids = [radiologists[0].id, radiologists[1].id]
+    assignments.assign_scan(third, ids)
+    assert assignments.assign_scans([second, first], ids) == Ok(4)
+    for expected in (third, second, first):
+        assert assignments.next_scan_for(ids[1]) == expected
+        assignments.mark_done(ids[1], expected)
+
+
+def test_one_taken_scan_stops_the_whole_batch(radiologists: list, make_scan: Callable[[str], UUID]) -> None:
+    free, taken = make_scan("S1"), make_scan("S2")
+    assignments.assign_scan(taken, [radiologists[0].id, radiologists[1].id])
+    result = assignments.assign_scans([free, taken], [radiologists[0].id, radiologists[2].id])
+    assert isinstance(result, Err) and result.code == "already_assigned"
+    assert assignments.reader_ids_for_scan(free) == []
+
+
+def test_the_same_scan_listed_twice_is_refused(radiologists: list, scan_id: UUID) -> None:
+    result = assignments.assign_scans([scan_id, scan_id], [radiologists[0].id, radiologists[1].id])
+    assert isinstance(result, Err) and result.code == "duplicate_scan"

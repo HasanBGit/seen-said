@@ -7,8 +7,8 @@ from django.db.models import Count
 from .models import Scan, ScanImage
 
 
-def scan_exists(scan_id: UUID) -> bool:
-    return Scan.objects.filter(id=scan_id).exists()
+def existing_scan_ids(scan_ids: list[UUID]) -> set[UUID]:
+    return set(Scan.objects.filter(id__in=scan_ids).values_list("id", flat=True))
 
 
 def dataset_slug_for_scan(scan_id: UUID) -> str | None:

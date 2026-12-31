@@ -20,6 +20,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assignments/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assignments_retrieve"];
+        put?: never;
+        /** @description Give the scans to two radiologists. Answers with the new state, so the screen needs no second call. */
+        post: operations["assignments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/csrf/": {
         parameters: {
             query?: never;
@@ -127,6 +144,14 @@ export interface components {
             confidence?: number | null;
             time_ms?: number | null;
         };
+        AssignScans: {
+            scan_ids: string[];
+            reader_ids: number[];
+        };
+        Assignments: {
+            radiologists: components["schemas"]["Radiologist"][];
+            scans: components["schemas"]["ScanAssignment"][];
+        };
         Finding: {
             id: string;
             name: string;
@@ -149,6 +174,23 @@ export interface components {
             scan_id: string;
             images: string[];
             findings: components["schemas"]["Finding"][];
+        };
+        Radiologist: {
+            id: number;
+            name: string;
+            assigned: number;
+        };
+        /** @description The scan's own name in its dataset is left out: it leads to the report. */
+        ScanAssignment: {
+            /** Format: uuid */
+            scan_id: string;
+            dataset: string;
+            slices: number;
+            readers: components["schemas"]["ScanReader"][];
+        };
+        ScanReader: {
+            name: string;
+            done: boolean;
         };
         SubmitRead: {
             /** Format: uuid */
@@ -184,6 +226,48 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    assignments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignments"];
+                };
+            };
+        };
+    };
+    assignments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignScans"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignments"];
                 };
             };
         };
