@@ -58,7 +58,7 @@ You need Python 3.12 with `uv`, and Node 22.
 | `make dev` | Starts Django on port 8000 and the frontend on port 5173 |
 | `make check` | Runs every check that CI runs |
 
-The seeded accounts are `rad1`, `rad2` and `admin1`. Their password is in `backend/demo/management/commands/seed_demo.py`. Radiologists see the reading cards. The admin sees the activity page.
+The seeded accounts are `rad1`, `rad2` and `admin1`. Their password is in `backend/demo/management/commands/seed_demo.py`. Radiologists see the reading cards. The admin sees the activity page and the page that assigns scans.
 
 ## Hosting
 

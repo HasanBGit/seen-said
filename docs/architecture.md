@@ -19,7 +19,7 @@ Rule 1 is the one that must not break. It is built into the code layout, not lef
 | `accounts` | Users, the two roles (`admin`, `radiologist`), login and logout | all modules |
 | `catalogue` | Loads and checks the findings list from `catalogue/*.yaml` | reader side, analysis |
 | `studies` | Datasets, scans, scan images | reader side, analysis |
-| `assignments` | Which two radiologists read which scan, and which scan is next for a reader | reads, analysis |
+| `assignments` | Which two radiologists read which scan, and which scan is next for a reader | reads, analysis, and the admin screen that assigns scans |
 | `reads` | A radiologist's read: one answer per finding, confidence, notes. Append only | the radiologist API, analysis |
 | `reference` | Report labels per scan and finding, and the indication | `analysis` only |
 | `analysis` | Reading activity for the study team, and the study's comparisons (not served) | admin only |
@@ -36,7 +36,7 @@ Each module has `models.py`, `services.py` (writes), `selectors.py` (reads), `ap
 Tests add what imports cannot see:
 
 - `tests/test_blindness.py` signs in as a radiologist and checks that no response contains the report, report labels, the indication, importance, or another reader's answers. It fails if a serializer adds one of those fields.
-- `assignments` refuses a third reader for a scan and the same reader twice.
+- `assignments` refuses a third reader for a scan and the same reader twice. An admin assigns several scans at once, all of them or none, and radiologists read them in that order. The app has no way to undo an assignment.
 - Every view declares a permission class, and a test fails if one is missing.
 - Submitted reads are not edited. A correction is a new read. Every read stores the version of the findings list it was made against.
 - The server chooses the next scan. A radiologist cannot browse the list of scans.
@@ -47,8 +47,8 @@ Writes go through `services.py` and return a typed `Ok` or `Err`. The API layer 
 
 ```
 frontend/src/
-  app/          session, role switch, header
-  features/     auth, reader, analysis (each feature owns its screens and logic)
+  app/          session, role switch, header, the study team's pages
+  features/     auth, reader, analysis, assignments (each feature owns its screens and logic)
   components/   shared parts built on the design tokens (Ring, Button, StateMessage)
   lib/          API client and generated API types
   styles/       tokens.css (generated), index.css
